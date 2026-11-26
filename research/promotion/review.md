@@ -60,7 +60,7 @@ The shadow's cost is not a sixth property but the constraint on all five: the sh
 
 ## Literature review
 
-Step 2: what the fetched sources say, strand by strand, in their own words where the wording is the evidence.
+Step 2: what each fetched source says here, examined strand by strand and quoted in its own words wherever the wording itself carries the evidence.
 
 ### Strand 1: what "better" means on a fixed record
 

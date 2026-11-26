@@ -3,16 +3,16 @@
 The specification issue 5 asks for: how an exact method is born, pinned, bumped and refused — held as a program
 with its test, `checks/lifecycle.py` stating the lifecycle and `checks/test_lifecycle.py` proving it.
 
-**Shape:** [project](https://github.com/Tewf/reader-ergonomics-project/blob/master/shapes/project.md)
+**Shape:** [topic](https://github.com/Tewf/reader-ergonomics-topic/blob/3c40231e4f5427de0379d6cbc80d76e6c8f56c43/shapes/topic.md)
 
 ## The question
 
 [workflow.md](../../workflow.md) answers for an exact method with "its proof, or its tests as the oracle", and the
 standard makes one the engine of delegation (S2) and of a role (S10). What nothing says yet is what happens when
 the method changes: who may rewrite the algorithm under the name that did the work, and how a change becomes the
-method the work runs on. The field pins what it re-runs: pre-commit refuses a moving ref — "the value of `rev` is
-an immutable ref (such as a tag or SHA) and will cache based on that" — and Lake saves the resolved revisions "to
-`lake-manifest.json` to enable reproducibility" (both fetched for [research/sandbox](../sandbox/review.md)). An
+method the work runs on. The field pins what it re-runs: pre-commit turns away a branch that can move and caches against the
+tag or SHA it resolved instead, and Lake writes the revisions it settled on out "to `lake-manifest.json` to
+enable reproducibility" (both fetched for [research/sandbox](../sandbox/review.md)). An
 exact method takes the same property one step further: the pinned artifact carries its own oracle, so the pin
 moves only through it.
 
