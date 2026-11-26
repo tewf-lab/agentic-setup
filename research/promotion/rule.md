@@ -12,8 +12,9 @@ rule and `checks/test_promotion.py` proving it. The research behind it is the sa
 The standard already has the first half: a gap opens a task that builds a better method (S11), and an exact method,
 not a model, does the assigning (S2). The half nothing held is the plan that is already running when the better
 method lands — what the gain is measured over, how many tasks say so, and who refuses. The review reads the field's
-answer as one guarantee form: promote only when the probability of being worse than the incumbent is below a stated
-level, computed from the record the ledger already holds, and fall back to the incumbent where that record is thin.
+answer to be one guarantee form: a candidate takes the incumbent's place only if the chance it fares worse falls under a
+level the rule states, judged on the evidence the ledger has already gathered, while the incumbent stands wherever that
+evidence is too thin.
 This rule is that form as three small functions, each a refusal rather than a warning.
 
 ## The three functions
