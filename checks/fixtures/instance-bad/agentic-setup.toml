@@ -1,0 +1,38 @@
+[S1]
+files = ["part.txt"]
+test = "python3 -c 'pass'"
+
+[S2]
+files = ["part.txt"]
+test = "python3 -c 'pass'"
+
+[S3]
+files = ["part.txt"]
+test = "python3 -c 'pass'"
+
+[S4]
+files = ["part.txt"]
+test = "python3 -c 'pass'"
+
+[S5]
+files = ["part.txt"]
+test = "python3 -c 'pass'"
+
+[S6]
+files = ["part.txt"]
+test = "python3 -c 'pass'"
+
+[S7]
+files = ["part.txt"]
+test = "python3 -c 'pass'"
+
+[S8]
+files = ["part.txt"]
+test = "python3 -c 'pass'"
+
+[S9]
+files = ["part.txt"]
+test = "python3 -c 'raise SystemExit(1)'"
+
+[S10]
+files = ["absent.txt"]
