@@ -1,0 +1,22 @@
+#![targets("x86_64-linux")]
+
+/// Whether `path` begins with `prefix`: the test a task's scope gate makes on each changed path.
+#[total]
+pub fn under(path: &[u8], prefix: &[u8]) -> bool
+    ensures yes { result ≡ true → take (length prefix.now) path.now ≡ prefix.now }
+    ensures no { result ≡ false → take (length prefix.now) path.now ≢ prefix.now }
+{
+    if prefix.len() > path.len() {
+        return false;
+    }
+    let mut i = 0;
+    while i < prefix.len() {
+        if path[i] != prefix[i] {
+            return false;
+        }
+        i += 1;
+    }
+    true
+}
+
+fn main() {}

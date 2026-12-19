@@ -1,0 +1,43 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+from Rattle.core.specs.Lemmas.Auto use auto
+from Rattle.core.specs.Lemmas.Unsafe.Elements use at_bound, at_take
+from Rattle.scope.crate.needs use under-loop-i-preserved-goal, under-returns-clause-yes-goal, under-returns-then-path-prefix-clause-no-goal
+from Prim.Native.Nat use suc, zero
+from RattleGenerated.Prelude use List, Some, [], length, take, ℕ, ◌+◌, ◌∷◌, ◌≡◌, ◌≢◌
+from native.List use get_elem?, take-length
+from std.Path use ap
+
+pub ruleset default_tactic = (auto)
+
+pub take-step : (xs ys : List ℕ) (i x : ℕ) → get_elem? xs i ≡ Some x → get_elem? ys i ≡ Some x
+    → take i xs ≡ take i ys → take (suc i) xs ≡ take (suc i) ys
+take-step [] _ _ _ left _ _ = absurd (grind only left)
+take-step (_ ∷ _) [] _ _ _ right _ = absurd (grind only right)
+take-step (_ ∷ _) (_ ∷ _) zero _ left right _ = grind only (left, right)
+take-step (_ ∷ xs) (_ ∷ ys) (suc i) x left right same =
+    grind only (same, take-step xs ys i x left right (grind only same))
+
+pub take-differs : (xs ys : List ℕ) (i x y : ℕ) → get_elem? xs i ≡ Some x → get_elem? ys i ≡ Some y
+    → ¬ (x ≡ y) → take (length ys) xs ≢ ys
+take-differs xs ys i x y left right differ same =
+    differ (grind only (left, right, at_take xs (length ys) i (at_bound ys i right), ap (λ l. get_elem? l i) same))
+
+pub under-loop-i-preserved {𝓁} : under-loop-i-preserved-goal {𝓁}
+under-loop-i-preserved known =
+    let right : get_elem? known.args.prefix.now known.loop-i.i ≡ Some known.element-path.value =
+      grind only (known.element-prefix.is, known.if-path-prefix.is)
+    in let step = take-step known.args.path.now known.args.prefix.now known.loop-i.i known.element-path.value
+                    known.element-path.is right known.loop-i.invariant.2
+    in grind (step, known.i.is, known.loop-i-test.is, known.len-3.ensures.value, known.loop-i.invariant)
+
+pub under-returns-clause-yes {𝓁} : under-returns-clause-yes-goal {𝓁}
+under-returns-clause-yes known =
+    grind (take-length, known.loop-i.invariant, known.loop-i-test.is, known.len-3.ensures.value)
+
+pub under-returns-then-path-prefix-clause-no {𝓁} : under-returns-then-path-prefix-clause-no-goal {𝓁}
+under-returns-then-path-prefix-clause-no known =
+    let no = take-differs known.args.path.now known.args.prefix.now known.loop-i.i known.element-path.value
+                known.element-prefix.value known.element-path.is known.element-prefix.is known.if-path-prefix.is
+    in λ _. no
