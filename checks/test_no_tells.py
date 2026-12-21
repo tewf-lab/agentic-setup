@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parent.parent
 TELLS = [r"Co-Authored-By: Cl[a]ude", r"Cl[a]ude-Session:", r"cl[a]ude\.ai/code", r"Generated with .{0,3}Cl[a]ude",
          r"Cl[a]ude Code", r"Cl[a]ude (Fable|Opus|Sonnet|Haiku)", r"l[o]calAI", r"l[o]calai", r"ask-l[o]cal",
          r"/h[o]me/h[a]mlil", r"[Oo]ll[a]ma", r"kimi-priv[a]te",
-         # the machine-specific files, folders and backends of one setup (deep review H2); role names stand in their place
+         # the machine-specific files, folders and backends of one setup; role names stand in their place
          r"m[a]estro/", r"\.cl[a]ude/", r"(?i)\bgl[m]\b", r"polic[y]_gate", r"family_g[a]te", r"steering_c[a]p", r"meter_est[i]mate",
          r"pilot/st[a]te"]
 SAMPLES = ["m" + "aestro/delegator.py", ".cl" + "aude/x", "G" + "LM credits", "polic" + "y_gate.py", "family_g" + "ate.py", "steering_c" + "ap.py",
