@@ -3,7 +3,7 @@
 
 The ledger is the JSON lines of logs/cost_ledger.jsonl, one row per attempt (delegator.ledger_row), with the keys ts, job,
 attempt, repo, class, backend, tokens_in, tokens_out, cache_read, usd, oracle, path_guard, escalated_from. A row counts as
-an attempt only when its oracle is pass or fail, the convention of maestro/plan/estimators.py: a job that was orphaned
+an attempt only when its oracle is pass or fail, the convention of the plan's estimators: a job that was orphaned
 (its process died), spec_error (the acceptance command itself was broken) or stopped by the plan's quota says nothing
 about the agent, so those rows are counted apart, never as attempts, and a row the path guard stopped (oracle not run)
 is counted under guard violations and nowhere else.
@@ -21,8 +21,8 @@ the worker.
 Usage: python3 analyse.py LEDGER [--markdown]
 Prints the report as JSON, or as markdown tables with --markdown; exit 0 when the ledger is read, 2 when it is not.
 
-What it cannot do: it sees only what the ledger recorded. GLM's rows carry no credits per call (glm_credits is null,
-derived rather than read) and cost 0 usd by construction, so the study cannot weigh what a glm pass really spends, and
+What it cannot do: it sees only what the ledger recorded. The flat-plan backend's rows carry no credits per call (the credits field is null,
+derived rather than read) and cost 0 usd by construction, so the study cannot weigh what a pass on that backend really spends, and
 the steering seat's own tokens, the session that writes the specs and reads the envelopes, sit in no row of this ledger,
 so the cost of steering itself is not measured.
 """

@@ -37,7 +37,7 @@ The gate, the cap and the stop check of the agentic setup are rules written as P
 
 ## Does the repository's name match?
 
-The repository names the pieces — gate, cap, stop check, the R-rules — and tests each alone: maestro/test_policy_gate.py for the gate, checks/test_family_gate_stop.py for the stop check. It has no name for what is missing. The field's name for it is analysis of the composed policy (Cutler et al. 2024; Rungta 2022); the issue's word, "a checker", matches the field's "analyzer".
+The repository names the pieces — gate, cap, stop check, the R-rules — and tests each alone: the gate's own unit tests for the gate, the stop check's own unit tests for the stop check. It has no name for what is missing. The field's name for it is analysis of the composed policy (Cutler et al. 2024; Rungta 2022); the issue's word, "a checker", matches the field's "analyzer".
 
 ## The strands, as sub-questions
 
@@ -57,10 +57,10 @@ The repository names the pieces — gate, cap, stop check, the R-rules — and t
 | P4 a new cap reaches the gate before the next call | timing between processes: one hook writes, another reads, in order | a model checker (TLA+), with external consistency as the practice's meaning of "reaches" | Newcombe et al. 2015; Pang et al. 2019 |
 | P5 every way the seat can write is counted | the effects of arbitrary programs | not decidable in general: bounded by an explicit write-verb model plus the sandbox, the way the gate already enumerates write tools | Newcombe et al. 2015 |
 
-P1 and P4 are the two faults of 25 Nov.: P1 is the deadlock itself, P4 is the second fault — the budget kept the old cap for up to ten minutes after a new cap was recorded (pilot/state-night-2026-11-25.md). Strands 1 to 3 decide what the rules permit; strand 4 decides what the processes do in time; strand 5 decides where each answer may run: per call in the hook (milliseconds), or in CI before a session loads the policy.
+P1 and P4 are the two faults of 25 Nov.: P1 is the deadlock itself, P4 is the second fault — the budget kept the old cap for up to ten minutes after a new cap was recorded (the night's record, kept privately). Strands 1 to 3 decide what the rules permit; strand 4 decides what the processes do in time; strand 5 decides where each answer may run: per call in the hook (milliseconds), or in CI before a session loads the policy.
 
 ## Held elsewhere
 
 - The issue: tewf-lab/agentic-setup#2, its hypothesis table of property and candidate.
-- The object: .claude/policy_gate.py, checks/family_gate.py, .claude/steering_cap.py, maestro/meter_estimate.py, and pilot/state-night-2026-11-25.md, the night's record.
-- The baselines: maestro/test_policy_gate.py and checks/test_family_gate_stop.py, in [baseline](baseline.md).
+- The object: the gate, the stop check, the cap writer, the budget meter, and the night's record, kept privately.
+- The baselines: the gate's and the stop check's per-rule unit tests, in [baseline](baseline.md).

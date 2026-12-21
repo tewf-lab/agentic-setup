@@ -71,4 +71,4 @@ Out: multi-agent coordination, delegation and incentives (held elsewhere); sched
 
 - The question, the case of 25 Nov 2026 and the tests the method must pass: [agentic-setup#1](https://github.com/tewf-lab/agentic-setup/issues/1).
 - Multi-agent teams, delegation and incentives: the [multi-agent-teams](https://github.com/Tewf/ai-augmented-agents/blob/8a05e7eb88a41cfb53c8188fc9faacac94e79d02/evidence/multi-agent-teams/README.md) review, in the agents repository.
-- The seat and the delegator that would work the queue: `maestro/delegator.py`, out of scope for a review.
+- The seat and the delegator that would work the queue: the delegator, out of scope for a review.

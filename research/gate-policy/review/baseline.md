@@ -4,12 +4,12 @@ Step 5 of the review: the baseline the checker is compared against, named. Evide
 
 **Shape:** [baseline](https://github.com/Tewf/reader-ergonomics-review/blob/master/shapes/baseline.md)
 
-**Baseline:** B1, the per-rule unit tests the gate has today — maestro/test_policy_gate.py for the gate alone, checks/test_family_gate_stop.py for the stop check alone, one synthetic payload per rule — and the measure to beat: the deadlock of 25 Nov. 2026, found before a session loads the policy.
+**Baseline:** B1, the per-rule unit tests the gate has today — the gate's unit tests for the gate alone, the stop check's unit tests for the stop check alone, one synthetic payload per rule — and the measure to beat: the deadlock of 25 Nov. 2026, found before a session loads the policy.
 
 ## B1: the per-rule unit tests, each rule alone
 
-1. maestro/test_policy_gate.py calls the gate's decision with synthetic tool payloads against a fixed budget file, one rule per test: a plan page is allowed, a big edit is delegated, an enforcement file is refused, chains are judged part by part, and at a red budget the small edits close too.
-2. checks/test_family_gate_stop.py calls the stop check with synthetic transcripts, R4 alone: writing without reading a shape is blocked, a shape read in the session lets the turn end, a delegated worker is judged by its acceptance instead, and a second stop is let through.
+1. The gate's unit tests call the gate's decision with synthetic tool payloads against a fixed budget file, one rule per test: a plan page is allowed, a big edit is delegated, an enforcement file is refused, chains are judged part by part, and at a red budget the small edits close too.
+2. The stop check's unit tests call the stop check with synthetic transcripts, R4 alone: writing without reading a shape is blocked, a shape read in the session lets the turn end, a delegated worker is judged by its acceptance instead, and a second stop is let through.
 3. Both suites passed on the night of 25 Nov. 2026 while the composition deadlocked: each rule is right alone, and no test feeds one rule's output to the other as input.
 4. The faults were found at run time and fixed by hand — the cap hook now rewrites the budget at once, and the stop check stands down at red, both marked "found 2026-11-25" in the files (tewf-lab/agentic-setup#2) — which is what B1 cannot do: it tests the rules, not their combination.
 
@@ -33,7 +33,7 @@ The neighbour kept apart, the field's own version of the same baseline: **B2, `o
 - A reachability question: nothing asks "is there any request, in any parsed command form, that is allowed and reaches the enforcement files" (Backes et al. 2018).
 - Change-impact: a policy edit — the cap hook's rewrite, the stop check's stand-down — is verified by rerunning the same per-rule tests, not by a semantic diff of what the rules now permit (Fisler et al. 2005).
 - Timing: no test bounds how long one hook's write stays unread by the other; the measure the field gives this is external consistency (Pang et al. 2019).
-- A regression fixture: the night's deadlock exists as prose (pilot/state-night-2026-11-25.md), not as a case a checker must catch.
+- A regression fixture: the night's deadlock exists as prose (the night's record, kept privately), not as a case a checker must catch.
 
 ## How it is measured
 

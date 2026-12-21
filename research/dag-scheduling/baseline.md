@@ -30,7 +30,7 @@ B1 is the router the lab already measures against, and with it this review is fi
 ## How it is measured
 
 - Both run over the same ledger of jobs, at the same dollar budget.
-- The measure is cost per correct job, the metric the hub's program already computes (maestro/delegator.py, cost_per_correct).
+- The measure is cost per correct job, the metric the hub's program already computes (the delegator's cost_per_correct).
 - A call above a class ceiling counts as a violation, not as a trade, as the program's own rule says.
 - Ten jobs per class, or as many as the ledger holds; the winner is the cheaper per passed job, ties broken by jobs passed.
 

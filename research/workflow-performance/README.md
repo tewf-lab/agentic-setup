@@ -24,5 +24,5 @@ The first command prints the report as JSON, the second as markdown tables. Ever
 
 ## What it does not measure yet
 
-- GLM credits per call: a glm row's `usd` is 0 by construction (a flat plan) and its `glm_credits` is null, derived rather than read, so what a glm pass really spends is not in the ledger.
+- Credits per call on the flat-plan backend (backend A): a backend-A row's `usd` is 0 by construction (a flat plan) and its credits field is null, derived rather than read, so what a backend-A pass really spends is not in the ledger.
 - The steering seat's own tokens: the session that writes the specs, dispatches the jobs and reads the envelopes sits in no row of this ledger, so the cost of steering itself is not measured.
